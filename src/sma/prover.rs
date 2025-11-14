@@ -12,7 +12,7 @@ use ark_std::rand::RngCore;
 use ark_std::str::FromStr;
 use ark_std::time::Instant;
 use ark_std::UniformRand;
-use rayon::iter::IntoParallelRefIterator;
+//use rayon::iter::IntoParallelRefIterator;
 use std::{collections::HashMap, ops::Mul};
 
 #[cfg(feature = "parallel")]

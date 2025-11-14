@@ -33,7 +33,16 @@ if [ ! -d "./target/release" ]; then
 fi
 
 repeat=20
-taskset -c 0 ./target/release/lrs_a $repeat > ./logs/lrs_a_test_$time.log 2>&1
+
+# Check if running on macOS (taskset is Linux-only)
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    # macOS: run directly without taskset
+    ./target/release/lrs_a $repeat > ./logs/lrs_a_test_$time.log 2>&1
+else
+    # Linux: use taskset to bind to CPU 0
+    taskset -c 0 ./target/release/lrs_a $repeat > ./logs/lrs_a_test_$time.log 2>&1
+fi
+
 if [ $? -ne 0 ]; then
     echo "lrs_a_test failed"
     exit 1

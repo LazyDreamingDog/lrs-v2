@@ -55,12 +55,13 @@ serde_json = "1.0.64"
 lto = true
 
 [features]
-default = ["parallel", "circom", "aggregation"]
+# default = ["parallel", "circom", "aggregation"]
+default = ["std", "circom", "aggregation"]
 std = ["ark-ff/std", "ark-ec/std", "ark-poly/std", "ark-relations/std", "ark-std/std", "wasmer-sys", "ark-groth16/std", "dock_crypto_utils/std" ]
 # parallel = ["std", "ark-ff/parallel", "ark-poly/parallel", "ark-ec/parallel", "ark-std/parallel", "rayon", "ark-groth16/parallel", "dock_crypto_utils/parallel"]
 parallel = ["std", "ark-ff/parallel", "ark-poly/parallel", "ark-ec/parallel", "ark-std/parallel", "rayon", "ark-groth16/parallel", "dock_crypto_utils/parallel"]
 print-trace = [ "ark-std/print-trace" ]
-circom = ["wasmer", "fnv", "num-bigint"]
+circom = ["wasmer", "wasmer-sys", "fnv", "num-bigint"]
 aggregation = ["ark-groth16", "ark-snark"]
 wasmer-js = ["wasmer/js-default"]
 wasmer-sys = ["wasmer/sys-default"]
